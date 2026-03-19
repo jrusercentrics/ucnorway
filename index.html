@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Usercentrics CMP — Test Environment</title>
+
+  <!-- Usercentrics CMP -->
+  <script id="usercentrics-cmp" src="https://web.cmp.usercentrics.eu/ui/loader.js" data-settings-id="9S0YpI7VSssd1D" async></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #13151a;
+      --surface2: #1c1f27;
+      --border: #2a2d38;
+      --accent: #00e5a0;
+      --accent2: #0070f3;
+      --warn: #f5a623;
+      --danger: #ff4d4d;
+      --text: #e8eaf0;
+      --muted: #6b7280;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'Space Grotesk', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grid noise background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    .logo-text {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(0,229,160,0.08);
+      border: 1px solid rgba(0,229,160,0.2);
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .info-card .label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .info-card .value {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .info-card .value.green { color: var(--accent); }
+    .info-card .value.blue  { color: var(--accent2); }
+
+    /* ── STATUS BAR ── */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 32px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    #sdk-status { color: var(--text); }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ACTION GRID ── */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    .btn:hover {
+      background: var(--surface2);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn .icon {
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: rgba(0,229,160,0.1);
+      border-color: rgba(0,229,160,0.3);
+      color: var(--accent);
+    }
+    .btn-primary:hover { background: rgba(0,229,160,0.18); }
+
+    .btn-blue {
+      background: rgba(0,112,243,0.1);
+      border-color: rgba(0,112,243,0.3);
+      color: var(--accent2);
+    }
+    .btn-blue:hover { background: rgba(0,112,243,0.18); }
+
+    .btn-warn {
+      background: rgba(245,166,35,0.1);
+      border-color: rgba(245,166,35,0.3);
+      color: var(--warn);
+    }
+    .btn-warn:hover { background: rgba(245,166,35,0.18); }
+
+    .btn-danger {
+      background: rgba(255,77,77,0.08);
+      border-color: rgba(255,77,77,0.25);
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: rgba(255,77,77,0.16); }
+
+    /* ── CONSENT OUTPUT ── */
+    .output-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+
+    .output-header span {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    #consent-output {
+      padding: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted);
+      min-height: 80px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ── SERVICE TABLE ── */
+    .service-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 32px;
+    }
+
+    .service-table th {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+
+    .service-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .service-table tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pill-green { background: rgba(0,229,160,0.15); color: var(--accent); }
+    .pill-red   { background: rgba(255,77,77,0.15);  color: var(--danger); }
+    .pill-gray  { background: rgba(107,114,128,0.2); color: var(--muted); }
+
+    /* ── TCF STRING ── */
+    .tcf-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 32px;
+    }
+
+    .tcf-box pre {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    #tcf-string { color: var(--accent2); }
+
+    /* ── EVENT LOG ── */
+    .event-log {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #event-list {
+      padding: 12px 16px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    .event-entry {
+      display: flex;
+      gap: 12px;
+      color: var(--muted);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .event-entry .ts { color: #3d4459; flex-shrink: 0; }
+    .event-entry .ev { color: var(--text); }
+    .event-entry.ok .ev  { color: var(--accent); }
+    .event-entry.err .ev { color: var(--danger); }
+    .event-entry.info .ev{ color: var(--accent2); }
+
+    /* scrollbar */
+    #event-list::-webkit-scrollbar { width: 4px; }
+    #event-list::-webkit-scrollbar-track { background: transparent; }
+    #event-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-area">
+      <div class="logo-dot"></div>
+      <span class="logo-text">UC · Test Env</span>
+    </div>
+    <span class="badge">L3 Debug</span>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Usercentrics CMP<br/><span>Test Environment</span></h1>
+    <p>Ferramenta de diagnóstico para validar implementação do CMP, verificar consentimentos e monitorar eventos do SDK em tempo real.</p>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-card">
+      <div class="label">Settings ID</div>
+      <div class="value green">9S0YpI7VSssd1D</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Script Source</div>
+      <div class="value" style="font-size:11px">web.cmp.usercentrics.eu</div>
+    </div>
+    <div class="info-card">
+      <div class="label">SDK Loaded</div>
+      <div class="value" id="sdk-loaded-val">Checking…</div>
+    </div>
+    <div class="info-card">
+      <div class="label">UC Object</div>
+      <div class="value" id="uc-object-val">Checking…</div>
+    </div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <div class="status-dot"></div>
+    <span id="sdk-status">Aguardando inicialização do SDK…</span>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="section-title">Ações</div>
+  <div class="action-grid">
+    <button class="btn btn-primary" onclick="openFirstLayer()">
+      <span class="icon">🔓</span> Abrir First Layer
+    </button>
+    <button class="btn btn-blue" onclick="openSecondLayer()">
+      <span class="icon">⚙️</span> Abrir Second Layer
+    </button>
+    <button class="btn btn-primary" onclick="acceptAll()">
+      <span class="icon">✅</span> Accept All
+    </button>
+    <button class="btn btn-danger" onclick="denyAll()">
+      <span class="icon">🚫</span> Deny All
+    </button>
+    <button class="btn btn-warn" onclick="clearConsent()">
+      <span class="icon">🗑️</span> Clear Consent
+    </button>
+    <button class="btn" onclick="readConsent()">
+      <span class="icon">🔍</span> Read Consent State
+    </button>
+    <button class="btn btn-blue" onclick="readTCF()">
+      <span class="icon">📋</span> Read TCF String
+    </button>
+    <button class="btn" onclick="refreshServices()">
+      <span class="icon">🔄</span> Refresh Services
+    </button>
+  </div>
+
+  <!-- CONSENT OUTPUT -->
+  <div class="section-title">Consent State</div>
+  <div class="output-panel">
+    <div class="output-header">
+      <span>window.__ucCmp / UC_UI</span>
+      <span id="consent-ts">—</span>
+    </div>
+    <div id="consent-output">Clica em "Read Consent State" para ver o estado atual…</div>
+  </div>
+
+  <!-- SERVICE TABLE -->
+  <div class="section-title">Services Consent</div>
+  <table class="service-table" id="service-table-wrap">
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Consent Given</th>
+        <th>Legal Basis</th>
+        <th>Category</th>
+      </tr>
+    </thead>
+    <tbody id="service-tbody">
+      <tr>
+        <td colspan="4" style="color:var(--muted); text-align:center;">
+          Clica em "Refresh Services" para carregar…
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- TCF STRING -->
+  <div class="section-title">TCF Consent String</div>
+  <div class="tcf-box">
+    <pre><span id="tcf-string">Clica em "Read TCF String" para obter a string…</span></pre>
+  </div>
+
+  <!-- EVENT LOG -->
+  <div class="section-title">Event Log</div>
+  <div class="event-log">
+    <div class="output-header">
+      <span>UC_UI Events</span>
+      <button class="btn" style="padding:4px 10px; font-size:10px" onclick="clearLog()">Clear</button>
+    </div>
+    <div id="event-list"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Usercentrics L3 Debug Page · Settings ID: <strong style="color:var(--accent)">9S0YpI7VSssd1D</strong></span>
+    <span><a href="https://docs.usercentrics.com" target="_blank">docs.usercentrics.com</a></span>
+  </footer>
+
+</div>
+
+<script>
+  // ── UTILS ──────────────────────────────────────────────────────────────────
+  function ts() {
+    return new Date().toLocaleTimeString('en-GB', { hour12: false });
+  }
+
+  function log(msg, type = '') {
+    const el = document.getElementById('event-list');
+    const entry = document.createElement('div');
+    entry.className = `event-entry ${type}`;
+    entry.innerHTML = `<span class="ts">[${ts()}]</span><span class="ev">${msg}</span>`;
+    el.prepend(entry);
+  }
+
+  function clearLog() {
+    document.getElementById('event-list').innerHTML = '';
+    log('Log cleared', 'info');
+  }
+
+  function updateStatus(msg, ok = true) {
+    document.getElementById('sdk-status').textContent = msg;
+    document.querySelector('.status-bar').style.borderLeftColor = ok ? 'var(--accent)' : 'var(--warn)';
+  }
+
+  // ── SDK DETECTION ──────────────────────────────────────────────────────────
+  function checkSDK() {
+    const loaded = typeof UC_UI !== 'undefined';
+    const ucObj  = typeof window.__ucCmp !== 'undefined' || typeof window.UC_UI !== 'undefined';
+
+    document.getElementById('sdk-loaded-val').textContent = loaded ? '✓ Yes' : '✗ No';
+    document.getElementById('sdk-loaded-val').style.color = loaded ? 'var(--accent)' : 'var(--danger)';
+    document.getElementById('uc-object-val').textContent  = ucObj  ? '✓ Found' : '✗ Missing';
+    document.getElementById('uc-object-val').style.color  = ucObj  ? 'var(--accent)' : 'var(--danger)';
+
+    if (loaded) {
+      updateStatus('SDK carregado com sucesso — UC_UI disponível');
+      log('UC_UI loaded and available', 'ok');
+    } else {
+      updateStatus('SDK ainda não disponível — aguardando…', false);
+    }
+  }
+
+  // ── ACTIONS ────────────────────────────────────────────────────────────────
+  function openFirstLayer() {
+    if (typeof UC_UI === 'undefined') { log('UC_UI not available', 'err'); return; }
+    UC_UI.showFirstLayer();
+    log('showFirstLayer() called', 'ok');
+  }
+
+  function openSecondLayer() {
+    if (typeof UC_UI === 'undefined') { log('UC_UI not available', 'err'); return; }
+    UC_UI.showSecondLayer();
+    log('showSecondLayer() called', 'ok');
+  }
+
+  function acceptAll() {
+    if (typeof UC_UI === 'undefined') { log('UC_UI not available', 'err'); return; }
+    UC_UI.acceptAllConsents().then(() => {
+      log('acceptAllConsents() — done', 'ok');
+      readConsent();
+    }).catch(e => log('acceptAll error: ' + e, 'err'));
+  }
+
+  function denyAll() {
+    if (typeof UC_UI === 'undefined') { log('UC_UI not available', 'err'); return; }
+    UC_UI.denyAllConsents().then(() => {
+      log('denyAllConsents() — done', 'ok');
+      readConsent();
+    }).catch(e => log('denyAll error: ' + e, 'err'));
+  }
+
+  function clearConsent() {
+    if (typeof UC_UI === 'undefined') { log('UC_UI not available', 'err'); return; }
+    UC_UI.clearUserSession().then(() => {
+      log('clearUserSession() — consent cleared', 'ok');
+      document.getElementById('consent-output').textContent = 'Consent cleared.';
+      document.getElementById('service-tbody').innerHTML =
+        '<tr><td colspan="4" style="color:var(--muted);text-align:center">Consent cleared — refresh to update</td></tr>';
+    }).catch(e => log('clearConsent error: ' + e, 'err'));
+  }
+
+  function readConsent() {
+    if (typeof UC_UI === 'undefined') { log('UC_UI not available', 'err'); return; }
+    try {
+      const consents = UC_UI.getServicesBaseInfo();
+      const out = {};
+      consents.forEach(s => {
+        out[s.name] = {
+          id: s.id,
+          consent: s.consent?.given ?? null,
+          legalBasis: s.legalBasis,
+          categorySlug: s.categorySlug
+        };
+      });
+      document.getElementById('consent-output').textContent = JSON.stringify(out, null, 2);
+      document.getElementById('consent-ts').textContent = ts();
+      log('getServicesBaseInfo() — ' + consents.length + ' services', 'ok');
+    } catch(e) {
+      document.getElementById('consent-output').textContent = 'Error: ' + e.message;
+      log('readConsent error: ' + e.message, 'err');
+    }
+  }
+
+  function refreshServices() {
+    if (typeof UC_UI === 'undefined') { log('UC_UI not available', 'err'); return; }
+    try {
+      const services = UC_UI.getServicesBaseInfo();
+      const tbody = document.getElementById('service-tbody');
+      if (!services || services.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);text-align:center">No services found</td></tr>';
+        return;
+      }
+      tbody.innerHTML = services.map(s => {
+        const given = s.consent?.given;
+        const pill = given === true
+          ? '<span class="pill pill-green">Given</span>'
+          : given === false
+          ? '<span class="pill pill-red">Denied</span>'
+          : '<span class="pill pill-gray">Unknown</span>';
+        return `<tr>
+          <td>${s.name || '—'}</td>
+          <td>${pill}</td>
+          <td>${s.legalBasis || '—'}</td>
+          <td>${s.categorySlug || '—'}</td>
+        </tr>`;
+      }).join('');
+      log('Services table updated — ' + services.length + ' entries', 'ok');
+    } catch(e) {
+      log('refreshServices error: ' + e.message, 'err');
+    }
+  }
+
+  function readTCF() {
+    const tcfEl = document.getElementById('tcf-string');
+    // Try __tcfapi
+    if (typeof __tcfapi !== 'undefined') {
+      __tcfapi('getTCData', 2, (tcData, success) => {
+        if (success && tcData.tcString) {
+          tcfEl.textContent = tcData.tcString;
+          log('TCF string retrieved via __tcfapi', 'ok');
+        } else {
+          tcfEl.textContent = 'No TCF string available (non-TCF config or consent not yet given)';
+          log('__tcfapi: no TCF string', 'info');
+        }
+      });
+    } else {
+      tcfEl.textContent = '__tcfapi not available — this may be a non-TCF configuration';
+      log('__tcfapi not found', 'info');
+    }
+  }
+
+  // ── EVENT LISTENERS ────────────────────────────────────────────────────────
+  window.addEventListener('UC_UI_INITIALIZED', () => {
+    log('Event: UC_UI_INITIALIZED', 'ok');
+    updateStatus('UC_UI initialized — CMP pronto');
+    checkSDK();
+    refreshServices();
+  });
+
+  window.addEventListener('UC_UI_CMP_EVENT', (e) => {
+    const type = e.detail?.type || 'unknown';
+    log(`Event: UC_UI_CMP_EVENT → ${type}`, 'info');
+    if (['ACCEPT_ALL', 'DENY_ALL', 'SAVE'].includes(type)) {
+      setTimeout(refreshServices, 300);
+    }
+  });
+
+  window.addEventListener('UC_CONSENT', (e) => {
+    log(`Event: UC_CONSENT → ${JSON.stringify(e.detail || {})}`, 'info');
+  });
+
+  // ── INIT ───────────────────────────────────────────────────────────────────
+  window.addEventListener('load', () => {
+    log('Page loaded', 'info');
+    setTimeout(checkSDK, 500);
+    setTimeout(checkSDK, 2000);
+    setTimeout(checkSDK, 4000);
+  });
+</script>
+</body>
+</html>
